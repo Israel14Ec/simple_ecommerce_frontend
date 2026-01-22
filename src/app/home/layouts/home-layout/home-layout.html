@@ -1,0 +1,75 @@
+<div class="min-h-screen bg-base-200/50">
+  <header class="sticky top-0 z-50 w-full bg-base-100/80 backdrop-blur-md border-b border-base-content/5">
+    <div class="navbar container mx-auto px-4">
+      
+      <div class="flex-1">
+        <a routerLink="/" class="btn btn-ghost gap-2 px-2 hover:bg-transparent">
+          <div class="w-10 h-10 bg-secondary text-primary-content rounded-xl flex items-center justify-center shadow-lg shadow-primary/30">
+            <span class="font-black text-xl">S</span>
+          </div>
+          <span class="text-xl font-extrabold tracking-tight hidden sm:block">
+            Shop<span class="text-secondary">Modern!</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="flex-none gap-4">
+        
+        @if (authService.currentUser()) {
+          <nav class="hidden md:flex">
+            <ul class="menu menu-horizontal bg-base-200/50 rounded-full px-2 py-1 gap-1">
+              <li>
+                <a routerLink="/categories/create" routerLinkActive="bg-primary text-primary-content shadow-md" class="rounded-full transition-all">
+                  Categorías
+                </a>
+              </li>
+              <li>
+                <a routerLink="/products/create" routerLinkActive="bg-primary text-primary-content shadow-md" class="rounded-full transition-all">
+                  Productos
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="divider divider-horizontal mx-0 hidden md:flex"></div>
+
+          <div class="dropdown dropdown-end">
+            <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar online shadow-sm hover:shadow-md transition-all">
+              <div class="w-10 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+                <div class="bg-neutral text-neutral-content w-full h-full flex items-center justify-center">
+                  <span class="text-lg font-bold">{{ authService.currentUser()?.name?.charAt(0) }}</span>
+                </div>
+              </div>
+            </div>
+
+            <ul tabindex="0" class="mt-4 z-[1] p-2 shadow-2xl menu menu-md dropdown-content bg-base-100 rounded-2xl w-64 border border-base-200">
+              <li class="menu-title flex flex-col gap-1 py-4 px-4 bg-base-200/30 rounded-t-xl">
+                <span class="text-xs uppercase tracking-widest text-base-content/50">Sesión iniciada como</span>
+                <span class="text-base font-bold text-base-content">{{ authService.currentUser()?.name }}</span>
+          
+              </li>
+              
+              <div class="divider my-1 opacity-50"></div>
+              
+              <li><a><span class="material-symbols-outlined text-sm">settings</span> Configuración</a></li>
+              <li>
+                <button (click)="logout()" class="text-error active:bg-error/20 hover:bg-error/10 transition-colors flex justify-between">
+                  Cerrar Sesión
+                  <span class="badge badge-error badge-outline badge-sm">Salir</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        } @else {
+          <a routerLink="/auth/login" class="btn btn-secondary btn-sm rounded-full">Iniciar Sesión</a>
+        }
+      </div>
+    </div>
+  </header>
+
+  <main class="container mx-auto p-6 md:p-10">
+    <section class="bg-base-100 rounded-3xl shadow-sm shadow-base-300/50 min-h-[70vh] p-8 border border-base-content/5">
+      <router-outlet/>
+    </section>
+  </main>
+</div>

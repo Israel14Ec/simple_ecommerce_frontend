@@ -1,0 +1,49 @@
+@if (message()) {
+  <div role="alert" 
+       [class]="message()?.includes('éxito') ? 'alert alert-success' : 'alert alert-error'" 
+       class="mb-4 py-2 shadow-sm transition-all">
+    <span class="text-sm font-medium">{{ message() }}</span>
+  </div>
+}
+
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4 w-96">
+  
+  <div class="form-control w-full">
+    <label class="label">
+      <span class="label-text font-semibold">Nombre completo <span class="text-error">*</span></span>
+    </label>
+    <input type="text" 
+           formControlName="name" 
+           placeholder="Ej: Juan Pérez" 
+           class="input input-bordered w-full" />
+  </div>
+
+  <div class="form-control w-full">
+    <label class="label">
+      <span class="label-text font-semibold">Username <span class="text-error">*</span></span>
+    </label>
+    <input type="text" 
+           formControlName="username" 
+           placeholder="username1" 
+           class="input input-bordered w-full" />
+  </div>
+
+  <div class="form-control w-full">
+    <label class="label">
+      <span class="label-text font-semibold">Contraseña <span class="text-error">*</span></span>
+    </label>
+    <input type="password" 
+           formControlName="password" 
+           placeholder="Mínimo 6 caracteres" 
+           class="input input-bordered w-full" />
+  </div>
+
+  <div class="form-control mt-4">
+    <button type="submit" 
+            [disabled]="registerForm.invalid" 
+            class="btn btn-primary w-full">
+      Registrar Usuario
+    </button>
+  </div>
+
+</form>
